@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch-readiness composite radar — pre-token protocols ranked by readiness-weighted value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Launch-readiness composite radar</h1>
+    <p class="sub">Pre-token protocols ranked by readiness-weighted implied value — maturity, scale, growth and category launch propensity, from one sealed snapshot. No token is promised; readiness is a record, not a prediction.</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="panel" id="method">
+  <h2>How the score works</h2>
+  <div class="method-grid">
+    <div><b>Maturity · 30</b><span>Age since DefiLlama began tracking it, square-root scaled, full marks at 4 years. Years of running with no token is a record a launch can price.</span></div>
+    <div><b>Scale · 30</b><span>Log TVL from the $10M board floor to $3B. Scale is what a launch distributes over.</span></div>
+    <div><b>Growth · 20</b><span>Snapshot carries only 7-day TVL change, compounded to a 90-day-equivalent rate, capped −50%…+75%, tanh-squashed. A momentum proxy, not a measured 90 days.</span></div>
+    <div><b>Propensity · 20</b><span>Share of same-category peers already recording a token (Laplace-smoothed). Categories where peers tokenize launch more readily.</span></div>
+  </div>
+  <p class="formula" id="formula"></p>
+  <div class="funnel" id="funnel"></div>
+  <p class="note">Excluded, in order: token already recorded · wrapper/custodian categories (Bridge, Canonical Bridge, Cross Chain Bridge, Liquid Staking, Liquid Restaking, Restaked BTC, CEX) · wrapped/staked/exchange/version names · TVL under $10M. Missing listing date or 7-day change scores neutral and is flagged on the row — never invented.</p>
+</section>
+
+<section class="panel">
+  <h2>Category launch propensity</h2>
+  <p class="note">Highest-propensity categories on the board: tokenized share of peers — the propensity input, before smoothing. Click a category to filter.</p>
+  <div id="cats" class="cats"></div>
+</section>
+
+<section class="panel controls" aria-label="Board controls">
+  <label>Search <input id="q" type="search" placeholder="name or slug"></label>
+  <label>Category <select id="cat"></select></label>
+  <label>Readiness <select id="band">
+    <option value="0">All bands</option><option value="65">Ready · 65+</option>
+    <option value="45">Warming · 45–65</option><option value="1">Early · under 45</option>
+  </select></label>
+  <label>Sort <select id="sort">
+    <option value="value">Implied value</option><option value="readiness">Readiness</option>
+    <option value="tvl">TVL</option><option value="growth">Growth (90d equiv.)</option>
+  </select></label>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <span id="count" class="count"></span>
+</section>
+
+<main class="layout">
+  <section class="panel board-wrap">
+    <table id="board">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Readiness</th><th>Implied value</th>
+        <th>TVL</th><th>7d</th><th>Age</th><th>Propensity</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note" id="empty" hidden>No protocol matches this filter. Loosen the search or band.</p>
+  </section>
+  <aside class="panel detail" id="detail" aria-live="polite"></aside>
+</main>
+
+<footer class="note" id="foot"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
