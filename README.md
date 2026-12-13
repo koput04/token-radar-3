@@ -1,8 +1,8 @@
 # Launch-readiness composite radar
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-token--radar--01-2dd4a8)](https://make.fun/bounty/token-radar-01)
-[![pool](https://img.shields.io/badge/pool-%241%2C325-f5b84c)](https://make.fun/bounty/token-radar-01)
-[![deadline](https://img.shields.io/badge/deadline-Dec%2014%2010%3A00%20UTC-6ab8f5)](https://make.fun/bounty/token-radar-01)
+[![make.fun](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/koput04/token-radar-3/rank.svg)](https://make.fun/bounty/token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/koput04/token-radar-3/reward.svg)](https://make.fun/bounty/token-radar-01)
 
 A token launch radar that ranks pre-token protocols by **launch readiness** —
 how mature, large, fast-growing and category-typical their record is — and
